@@ -311,7 +311,6 @@ public class AuthenticationService {
             log.info("Email verification event published for user: {}", user.getEmail());
         } catch (Exception e) {
             log.error("Failed to publish user created event: {}", e.getMessage(), e);
-            // Don't fail registration if event publishing fails
         }
     }
 

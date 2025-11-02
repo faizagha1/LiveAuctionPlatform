@@ -5,14 +5,13 @@ spring:
       # Define the output binding name
       bindings:
         user-events-out:
-          destination: resource-events-exchange # The name of the RabbitMQ exchange
+          destination: resource-events-exchange
 
       rabbit:
         bindings:
           user-events-out:
             producer:
               exchangeType: topic
-              # Use the 'routingKey' header from the Message<?> to route the message
               routing-key-expression: headers['routingKey']
 
 app:
@@ -22,5 +21,4 @@ app:
       created: "user.created"
     password:
       reset: "password.reset"
-    # This MUST match the binding name defined in spring.cloud.stream.bindings
     event-exchange: "user-events-out"

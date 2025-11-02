@@ -9,12 +9,12 @@ spring:
         # Configuration for the 'userVerificationConsumer' bean
         userVerificationConsumer-in-0:
           destination: resource-events-exchange # The exchange to bind to
-          group: notification-service-v1        # Consumer group name
+          group: notification-service-user-created # Consumer group name
 
         # Configuration for the 'passwordResetConsumer' bean
         passwordResetConsumer-in-0:
           destination: resource-events-exchange
-          group: notification-service-v1        # Same group, as it's one service
+          group: notification-service-password-reset  # Same group, as it's one service
 
       rabbit:
         bindings:
